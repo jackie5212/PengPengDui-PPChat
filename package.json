@@ -1,0 +1,26 @@
+{
+  "name": "xq-uniapp",
+  "version": "1.0.0",
+  "description": "基于 UniApp 的相亲应用",
+  "scripts": {
+    "dev": "uni",
+    "build": "uni build"
+  },
+  "dependencies": {
+    "pinia": "^2.1.7",
+    "vue": "^3.4.0",
+    "vue-i18n": "^9.10.0",
+    "sass": "^1.69.0"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-app": "latest",
+    "@dcloudio/uni-app-vue": "latest",
+    "@dcloudio/uni-components": "latest",
+    "@dcloudio/uni-h5": "latest",
+    "@dcloudio/uni-mp-weixin": "latest",
+    "sass": "^1.69.0"
+  },
+  "uni-app": {
+    "scripts": {}
+  }
+}

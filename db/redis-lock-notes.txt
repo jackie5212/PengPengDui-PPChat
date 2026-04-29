@@ -1,0 +1,25 @@
+Redis 分布式锁（可选，用于并发幂等）
+
+你当前“有来有回计数”已经通过数据库触发表做到并发不重复计数（INSERT IGNORE + ROW_COUNT）。
+因此 Redis 不是必须。
+
+但如果你要在业务层额外“学习/加固”，建议主要用于：
+1) 红娘激活额度接口：activateQuota(userId, extra)
+2) 发起聊天接口：createConversationOrStartChat(initiatorId, targetId)
+
+锁策略（示例）：
+- key: lock:quota:activate:{user_id}
+- key: lock:chat:start:{user_id}:{target_user_id}
+
+实现要点（SET NX PX）：
+- 使用 SET key value NX PX 5000（5 秒）获取锁
+- 操作结束后用 Lua 脚本校验 value 再 DEL，避免误删他人锁
+
+幂等策略建议：
+- 激活接口：除了 Redis 锁，后端也要做 DB 幂等（例如激活记录表按请求 id 唯一）
+- 发起聊天接口：除了 Redis 锁，后端也要确保 conversation 表的唯一约束（user_a_id/user_b_id 需确定方向或做双向唯一）
+
+注意：
+- 若你把“有来有回计数”继续放在 DB 触发器里，Redis 锁无法直接保护触发器内部竞态（因为触发器由 DB 自动执行）。
+- Redis 更适合保护“接口级并发写入”和“避免激活额度被重复调用”。
+
