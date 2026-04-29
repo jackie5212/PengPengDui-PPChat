@@ -1,4 +1,15 @@
-# UniApp 相亲 Demo
+# 碰碰对相亲 Demo 可以在android和iOS运行
+
+
+本项目开源不支持商用，商用需要作者购买版权，定价每年9900元，不含服务器域名注册IOS开发者邓白氏编码<img width="643" height="1316" alt="ScreenShot_2026-04-29_170013_286" src="https://github.com/user-attachments/assets/e14b69da-93d9-4c21-8594-ad747c3ad4af" />
+等注册工作
+
+
+希望投资人或者可以合作的伙伴联系我，我们共同开发这个app ，可以做相亲，或者中老年相亲，海外相亲使用（想开发海外市场，最好US北美地区）
+
+
+
+软件介绍：
 
 一个可直接演示的相亲应用 Demo（前端 UniApp + 后端 Go/Gin + MySQL）。
 
